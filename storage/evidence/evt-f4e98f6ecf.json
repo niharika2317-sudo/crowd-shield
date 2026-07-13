@@ -1,0 +1,38 @@
+{
+  "event_id": "evt-f4e98f6ecf",
+  "observation": {
+    "location": "Metro Station Gate 2",
+    "source_camera": "uploaded-video",
+    "timestamp": "2026-07-13T07:34:02.224351Z",
+    "snapshot_path": "storage/uploads/videoplayback (2)-preview.jpg",
+    "video_clip_path": "storage/uploads/videoplayback (2).mp4",
+    "people_count": 101,
+    "density": 0.28381846557328605,
+    "avg_speed": 1.2697141880910168,
+    "speed_spike": 1.0,
+    "direction_variance": 0.3734453494385343,
+    "stationary_ratio": 0.5513680924940898,
+    "aggression_score": 0.8,
+    "collapse_count": 0,
+    "restricted_zone_ratio": 0.0,
+    "exit_blockage_score": 0.24124569573729313,
+    "wrong_way_ratio": 0.14937813977541373,
+    "metadata": {
+      "analysis_mode": "uploaded-video-heuristic",
+      "frames_checked": 48,
+      "average_motion": 0.1494
+    }
+  },
+  "features": {
+    "behavior_types": [
+      "AGGRESSIVE_CONFLICT"
+    ],
+    "summary": "Detected behaviors: Aggressive Conflict."
+  },
+  "decision": {
+    "severity": "HIGH",
+    "confidence": 0.95,
+    "reason": "Immediate emergency response required due to high-risk crowd behavior.",
+    "primary_behavior": "AGGRESSIVE_CONFLICT"
+  }
+}

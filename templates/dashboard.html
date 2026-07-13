@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ dashboard_title }}</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+  <div class="backdrop"></div>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">{{ app_name }}</p>
+        <h1>{{ dashboard_title }}</h1>
+        <p class="subtext">
+          Real-time abnormal crowd intelligence for public safety teams. Detect risk patterns, trigger AI-agent response,
+          notify authorities, and monitor incident escalation from one live command surface.
+        </p>
+        <div class="hero-tags">
+          <span>Webcam</span>
+          <span>Video Upload</span>
+          <span>AI Agents</span>
+          <span>Emergency Dispatch</span>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="signal-card">
+          <p class="signal-label">System Mode</p>
+          <div class="signal-row">
+            <span id="status-pill" class="status-pill">Monitoring</span>
+            <span class="live-dot"></span>
+          </div>
+          <p class="signal-text">Live detection, authority routing, and evidence logging are active.</p>
+        </div>
+        <div class="hero-actions">
+          <button data-scenario="stampede">Trigger Stampede Demo</button>
+          <button data-scenario="conflict">Trigger Conflict Demo</button>
+          <button data-scenario="collapse">Trigger Collapse Demo</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span>Total Incidents</span>
+        <strong id="total-incidents">0</strong>
+      </article>
+      <article class="stat-card high">
+        <span>High Alerts</span>
+        <strong id="high-alerts">0</strong>
+      </article>
+      <article class="stat-card medium">
+        <span>Medium Alerts</span>
+        <strong id="medium-alerts">0</strong>
+      </article>
+      <article class="stat-card low">
+        <span>Low Alerts</span>
+        <strong id="low-alerts">0</strong>
+      </article>
+    </section>
+
+    <section class="command-grid">
+      <article class="panel panel-critical">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Current Incident</p>
+            <h2>Live Command Feed</h2>
+          </div>
+          <span id="risk-level" class="risk-level">Idle</span>
+        </div>
+        <div id="latest-incident" class="latest-empty">
+          No incidents yet. Run a scenario, use the webcam, or upload a video to activate the response pipeline.
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Simulation</p>
+            <h2>Scenario Controls</h2>
+          </div>
+        </div>
+        <div class="scenario-grid">
+          <button data-scenario="overcrowding">Overcrowding</button>
+          <button data-scenario="wrong_way">Wrong-Way Flow</button>
+          <button data-scenario="loitering">Loitering Risk</button>
+          <button data-scenario="normal">Normal Crowd</button>
+        </div>
+        <p class="hint">Each simulation creates a new incident, notifies the agent system, and refreshes the dashboard instantly.</p>
+      </article>
+    </section>
+
+    <section class="media-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Input Source</p>
+            <h2>Webcam Detection</h2>
+          </div>
+        </div>
+        <video id="webcam-preview" autoplay playsinline muted></video>
+        <div class="media-actions">
+          <button id="start-webcam">Start Webcam</button>
+          <button id="analyze-webcam">Analyze Webcam Frame</button>
+          <button id="stop-webcam">Stop Webcam</button>
+        </div>
+        <p class="hint">Capture a live frame and convert it into crowd-risk features for the AI agent chain.</p>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Input Source</p>
+            <h2>Upload Crowd Video</h2>
+          </div>
+        </div>
+        <label class="upload-box" for="video-upload">
+          <span class="upload-title">Drop or Select Video</span>
+          <span class="upload-subtitle">Short clips work best for fast demo analysis</span>
+          <input id="video-upload" type="file" accept="video/*">
+        </label>
+        <div class="media-actions">
+          <button id="analyze-upload">Analyze Uploaded Video</button>
+        </div>
+        <p id="upload-status" class="hint">The backend will estimate crowd behavior from motion and visual activity.</p>
+      </article>
+    </section>
+
+    <section class="panel full-width">
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker">Incident Log</p>
+          <h2>Recent Incidents</h2>
+        </div>
+        <span id="active-locations" class="muted"></span>
+      </div>
+      <div id="incident-list" class="incident-list"></div>
+    </section>
+  </main>
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>

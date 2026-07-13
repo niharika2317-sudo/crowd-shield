@@ -1,0 +1,36 @@
+{
+  "event_id": "evt-9a79de6247",
+  "observation": {
+    "location": "Metro Station Gate 2",
+    "source_camera": "browser-webcam",
+    "timestamp": "2026-07-13T07:31:20.620409Z",
+    "snapshot_path": "storage/uploads/webcam-d7649dff18.jpg",
+    "video_clip_path": null,
+    "people_count": 5,
+    "density": 0.08,
+    "avg_speed": 0.2,
+    "speed_spike": 0.05,
+    "direction_variance": 0.1,
+    "stationary_ratio": 0.72,
+    "aggression_score": 0.02,
+    "collapse_count": 0,
+    "restricted_zone_ratio": 0.0,
+    "exit_blockage_score": 0.055999999999999994,
+    "wrong_way_ratio": 0.034999999999999996,
+    "metadata": {
+      "analysis_mode": "webcam-image-heuristic"
+    }
+  },
+  "features": {
+    "behavior_types": [
+      "NORMAL"
+    ],
+    "summary": "Crowd activity appears normal."
+  },
+  "decision": {
+    "severity": "LOW",
+    "confidence": 0.64,
+    "reason": "No significant abnormal crowd behavior detected.",
+    "primary_behavior": "NORMAL"
+  }
+}
